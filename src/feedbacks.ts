@@ -1,42 +1,39 @@
-import type ModuleInstance from './main.js'
+import { FeedbackId } from './actions/actionid.js'
+import type { FoMaKoInstance } from './instance.js'
 
-export type FeedbacksSchema = {
-	sample_feedback: {
-		type: 'boolean'
-		options: {
-			num: number
-		}
-	}
-}
+/**
+ * PTZOptics 模块没有 feedbacks —— 这是本模块的一个重要差异化：
+ * 按钮可以根据相机真实状态变色（跟踪开/关、电源、连接状态）。
+ */
+export function getFeedbacks(inst: FoMaKoInstance): Record<string, any> {
+	const stateOptions = [
+		{ type: 'dropdown', id: 'state', label: 'State', width: 6, default: 'on', choices: [
+			{ id: 'on', label: 'On / Active' }, { id: 'off', label: 'Off / Inactive' },
+		] },
+	]
 
-export function UpdateFeedbacks(self: ModuleInstance): void {
-	self.setFeedbackDefinitions({
-		sample_feedback: {
-			name: 'Example Feedback',
+	return {
+		[FeedbackId.Tracking]: {
 			type: 'boolean',
-			defaultStyle: {
-				bgcolor: 0xff0000,
-				color: 0x000000,
-			},
-			options: [
-				{
-					id: 'num',
-					type: 'number',
-					label: 'Test',
-					default: 5,
-					min: 0,
-					max: 10,
-					clampValues: true, // If value is outside the min/max, clamp it to the min/max instead of rejecting the input
-				},
-			],
-			callback: (feedback) => {
-				console.log('Hello world!', feedback.options.num)
-				if (feedback.options.num > 5) {
-					return true
-				} else {
-					return false
-				}
-			},
+			name: 'AI Tracking state',
+			description: 'Change button style while AI tracking is on',
+			defaultStyle: { bgcolor: 0x00aa00, color: 0xffffff },
+			options: stateOptions,
+			callback: async (feedback: any) => inst.trackingState === (feedback.options?.state !== 'off'),
 		},
-	})
+		[FeedbackId.Power]: {
+			type: 'boolean',
+			name: 'Camera power state',
+			defaultStyle: { bgcolor: 0x0066cc, color: 0xffffff },
+			options: stateOptions,
+			callback: async (feedback: any) => inst.powerState === (feedback.options?.state !== 'off'),
+		},
+		[FeedbackId.Connection]: {
+			type: 'boolean',
+			name: 'Connection status',
+			defaultStyle: { bgcolor: 0xcc0000, color: 0xffffff },
+			options: [],
+			callback: async () => inst.viscaConnected,
+		},
+	}
 }

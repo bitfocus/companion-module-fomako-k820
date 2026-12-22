@@ -1,16 +1,5 @@
-import type { CompanionStaticUpgradeScript } from '@companion-module/base'
-import type { ModuleConfig } from './config.js'
-
-export const UpgradeScripts: CompanionStaticUpgradeScript<ModuleConfig>[] = [
-	/*
-	 * Place your upgrade scripts here
-	 * Remember that once it has been added it cannot be removed!
-	 */
-	// function (context, props) {
-	// 	return {
-	// 		updatedConfig: null,
-	// 		updatedActions: [],
-	// 		updatedFeedbacks: [],
-	// 	}
-	// },
-]
+/**
+ * 配置升级脚本。v0.1 首版无历史配置，留空即可。
+ * 后续若改动 config 字段名，在此追加 CompanionUpgradeScript 做迁移。
+ */
+export const UpgradeScripts = []

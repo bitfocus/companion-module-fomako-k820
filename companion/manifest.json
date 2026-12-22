@@ -1,28 +1,35 @@
 {
-	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
-	"type": "connection",
-	"id": "your-module-name",
-	"name": "your-module-name",
-	"shortname": "module-shortname",
-	"description": "A short one line description of your module",
-	"version": "0.0.0",
-	"license": "MIT",
-	"repository": "git+https://github.com/bitfocus/companion-module-your-module-name.git",
-	"bugs": "https://github.com/bitfocus/companion-module-your-module-name/issues",
-	"maintainers": [
-		{
-			"name": "Your name",
-			"email": "Your email"
-		}
-	],
-	"runtime": {
-		"type": "node26",
-		"api": "nodejs-ipc",
-		"apiVersion": "0.0.0",
-		"entrypoint": "../dist/main.js"
-	},
-	"legacyIds": [],
-	"manufacturer": "Your company",
-	"products": ["Your product"],
-	"keywords": []
+  "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+  "id": "fomako-k820",
+  "name": "FoMaKo: K820 Series PTZ Camera (7 models)",
+  "shortname": "fomako820",
+  "description": "Control FoMaKo K820 series PTZ cameras (7 models) over VISCA over IP (TCP 5678 / UDP 52381) with HTTP CGI Gen-3 AI tracking",
+  "version": "0.0.0",
+  "license": "MIT",
+  "repository": "git+https://github.com/bitfocus/companion-module-fomako-k820.git",
+  "bugs": "https://github.com/bitfocus/companion-module-fomako-k820/issues",
+  "maintainers": [
+    {
+      "name": "FoMaKo Support",
+      "email": "ivan@fomako.net"
+    }
+  ],
+  "runtime": {
+    "type": "node22",
+    "api": "nodejs-ipc",
+    "apiVersion": "0.0.0",
+    "entrypoint": "../dist/main.js"
+  },
+  "legacyIds": [],
+  "manufacturer": "FoMaKo",
+  "products": [
+    "K820 Series PTZ Camera"
+  ],
+  "keywords": [
+    "Camera",
+    "PTZ",
+    "VISCA",
+    "AI Tracking",
+    "Gen-3"
+  ]
 }

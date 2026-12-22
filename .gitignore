@@ -6,3 +6,8 @@ package-lock.json
 DEBUG-*
 /.yarn
 /.vscode
+dist/
+*.tgz
+pkg/
+.DS_Store
+*.log
