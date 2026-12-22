@@ -1,6 +1,6 @@
 {
   "name": "companion-module-fomako-k820",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "main": "dist/main.js",
   "description": "Bitfocus Companion connection module for FoMaKo K820 series PTZ cameras (7 models, HTTP CGI Gen-3 AI tracking)",

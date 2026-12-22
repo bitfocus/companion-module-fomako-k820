@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
   "id": "fomako-k820",
-  "name": "FoMaKo: K820 Series PTZ Camera (7 models)",
+  "name": "FoMaKo: K820; K820N; K820S; K20; KN20; K30; KN30",
   "shortname": "fomako820",
   "description": "Control FoMaKo K820 series PTZ cameras (7 models) over VISCA over IP (TCP 5678 / UDP 52381) with HTTP CGI Gen-3 AI tracking",
   "version": "0.0.0",
@@ -23,7 +23,13 @@
   "legacyIds": [],
   "manufacturer": "FoMaKo",
   "products": [
-    "K820 Series PTZ Camera"
+    "FoMaKo: K820",
+    "FoMaKo: K820N",
+    "FoMaKo: K820S",
+    "FoMaKo: K20",
+    "FoMaKo: KN20",
+    "FoMaKo: K30",
+    "FoMaKo: KN30"
   ],
   "keywords": [
     "Camera",
